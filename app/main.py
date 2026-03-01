@@ -10,6 +10,8 @@ from app.bus.route import router as bus_router, ws_manager
 from app.chat.router import router as chat_router
 
 
+import utils.transport
+import utils.session
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     loop = asyncio.get_running_loop()
