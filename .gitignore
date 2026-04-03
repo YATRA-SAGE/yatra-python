@@ -11,8 +11,6 @@ venv/
 env/
 
 # Environment variables
-.env
-.env.*
 
 # Distribution / build
 dist/
@@ -25,9 +23,10 @@ htmlcov/
 .coverage
 
 # IDEs
-.vscode/
 .idea/
 
 # OS
 .DS_Store
 Thumbs.db
+config.bat
+node_modules

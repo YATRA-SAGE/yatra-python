@@ -1,8 +1,10 @@
 import json
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Query, status
+import jwt
 
+from app.config import Config
 from app.chat.manager import ChatManager
 
 router = APIRouter()
@@ -10,7 +12,13 @@ chat_manager = ChatManager()
 
 
 @router.websocket("/ws/chat/{bus_id}")
-async def bus_chat(websocket: WebSocket, bus_id: str):
+async def bus_chat(websocket: WebSocket, bus_id: str, token: str = Query(...)):
+    try:
+        jwt.decode(token, Config.JWT_SECRET, algorithms=[Config.JWT_ALGORITHM])
+    except jwt.InvalidTokenError:
+        await websocket.close(code=status.WS_1008_POLICY_VIOLATION)
+        return
+
     await chat_manager.connect(websocket, bus_id)
     try:
         while True:

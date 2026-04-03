@@ -17,3 +17,10 @@ class Config:
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
     MONGO_DB = os.getenv("MONGO_DB", "yatra")
     CHAT_HISTORY_LIMIT = int(os.getenv("CHAT_HISTORY_LIMIT", "50"))
+
+    JWT_SECRET = os.getenv("JWT_SECRET", "")
+    JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+
+    ALERT_MAX_SPEED = float(os.getenv("ALERT_MAX_SPEED", "80"))
+    ALERT_HEADING_CHANGE = float(os.getenv("ALERT_HEADING_CHANGE", "90"))
+    ALERT_INACTIVITY_SECONDS = float(os.getenv("ALERT_INACTIVITY_SECONDS", "120"))
